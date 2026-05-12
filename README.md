@@ -4,15 +4,38 @@ Claude Code로 Spring Boot 애플리케이션을 빠르게 시작하기 위한 �
 
 ## 빠른 시작
 
+### 방식 A — start.spring.io 결과에 Claude 설정만 추가 (권장)
+
+실제 의존성·빌드 설정은 [start.spring.io](https://start.spring.io)가 가장 잘 만들어주므로, 거기서 생성한 프로젝트에 이 템플릿의 Claude 설정만 덧붙이는 방식이다.
+
+```bash
+# 1) start.spring.io에서 ZIP 받아서 풀기 (또는 spring CLI 사용)
+cd ~/projects
+unzip ~/Downloads/my-app.zip
+
+# 2) 이 템플릿을 한 번만 clone 해두기
+git clone <이-리포지토리-URL> ~/tools/claude-spring-template
+
+# 3) 자동화 스크립트 실행
+~/tools/claude-spring-template/scripts/apply-claude-template.sh ~/projects/my-app
+
+# 4) Claude Code 시작
+cd ~/projects/my-app && claude
+```
+
+스크립트가 `.claude/`, `.claude-plugin/`, `CLAUDE.md`, `LICENSE`, `docs/`를 복사하고 `README.md` 끝에 attribution을 추가한다. 기존 `pom.xml`/`.gitignore`/`src/`는 그대로 유지한다.
+
+### 방식 B — 이 템플릿만으로 시작 (빠른 프로토타입)
+
 ```bash
 git clone <이-리포지토리-URL> my-spring-app
 cd my-spring-app
-rm -rf .git              # 본인 git 히스토리로 새로 시작하려는 경우
+rm -rf .git              # 본인 git 히스토리로 새로 시작
 git init
 claude                   # Claude Code 시작
 ```
 
-첫 작업을 요청하면 Claude가 `pom.xml`의 placeholder를 채우기 위해 **Maven `groupId`와 `artifactId`**를 묻는다. 답해주면 그 시점부터 프로젝트 패키지 구조가 결정된다.
+이 경우 `pom.xml`이 placeholder 상태이므로, 첫 작업을 요청하면 Claude가 **Maven `groupId`와 `artifactId`**, dependencies를 묻고 채운다. 빠르게 시작할 수 있지만 dependencies 선택의 편의성은 start.spring.io보다 낮다.
 
 ## 디렉토리 구조
 
@@ -42,6 +65,11 @@ claude                   # Claude Code 시작
 │               └── web.md
 ├── .claude-plugin
 │   └── plugin.json
+├── docs
+│   └── ko
+│       └── AGENTS_AND_SKILLS.md    # agent/skill 한국어 가이드
+├── scripts
+│   └── apply-claude-template.sh    # start.spring.io 결과에 Claude 설정 자동 추가
 ├── CLAUDE.md                       # Claude 작업 지침 (한국어)
 ├── LICENSE                         # Apache 2.0
 ├── README.md
