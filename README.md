@@ -14,7 +14,7 @@ cd ~/projects
 unzip ~/Downloads/my-app.zip
 
 # 2) 이 템플릿을 한 번만 clone 해두기
-git clone <이-리포지토리-URL> ~/tools/claude-spring-template
+git clone https://github.com/KDB5844/claude-template.git ~/tools/claude-spring-template
 
 # 3) 자동화 스크립트 실행
 ~/tools/claude-spring-template/scripts/apply-claude-template.sh ~/projects/my-app
@@ -28,7 +28,7 @@ cd ~/projects/my-app && claude
 ### 방식 B — 이 템플릿만으로 시작 (빠른 프로토타입)
 
 ```bash
-git clone <이-리포지토리-URL> my-spring-app
+git clone https://github.com/KDB5844/claude-template.git my-spring-app
 cd my-spring-app
 rm -rf .git              # 본인 git 히스토리로 새로 시작
 git init

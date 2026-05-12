@@ -5,8 +5,8 @@
   "author": {
     "name": "sbcho"
   },
-  "repository": "",
-  "homepage": "",
+  "repository": "https://github.com/KDB5844/claude-template",
+  "homepage": "https://github.com/KDB5844/claude-template",
   "keywords": ["spring-boot", "java", "gradle", "enterprise", "jpa", "testing", "spring", "korean"],
   "license": "Apache-2.0"
 }
