@@ -63,6 +63,9 @@ claude                   # Claude Code 시작
 
 세부 지침은 [CLAUDE.md](CLAUDE.md) 참고.
 
+> **각 agent와 skill이 무엇을 하는지 한국어로 알고 싶다면** → [docs/ko/AGENTS_AND_SKILLS.md](docs/ko/AGENTS_AND_SKILLS.md)
+> (영어 원본 instruction은 Claude 작동을 위해 그대로 유지되어 있고, 이 가이드는 사용자가 전체 그림을 파악하기 위한 한국어 요약본임)
+
 ## 포함된 에이전트 (6)
 
 | 에이전트 | 용도 |
