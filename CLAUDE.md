@@ -39,21 +39,24 @@
 
 ### 첫 작업 시 사용자에게 확인할 것
 
-다음 값들은 `pom.xml`에 placeholder(`{{GROUP_ID}}`, `{{ARTIFACT_ID}}`)로 비워져 있다. 첫 코드 생성 작업을 시작하기 전에 사용자에게 묻고 채운다:
+다음 값들은 빌드 파일에 placeholder로 비워져 있다. 첫 코드 생성 작업을 시작하기 전에 사용자에게 묻고 채운다:
 
-- **Maven `groupId`**: 예) `io.dkargo.services`, `com.company.module`
-- **Maven `artifactId`**: 일반적으로 부모 디렉토리명과 동일하게
-- **base Java 패키지**: `groupId`와 동일하게 사용
+- **`group`**: `build.gradle`의 `group` (예: `io.dkargo`, `com.company.module`)
+- **`rootProject.name`**: `settings.gradle`의 `rootProject.name` (보통 부모 디렉토리명과 동일)
+- **`JAVA_VERSION`**: `build.gradle`의 `toolchain languageVersion` (보통 17 또는 21 LTS)
+- **Spring Boot 버전**: `build.gradle`의 `org.springframework.boot` 플러그인 버전 (최신 안정 버전 권장)
+- **base Java 패키지**: `group`과 동일하게 사용
 
 ### 기술 스택 규칙
 
 - Java + Spring Boot로 작성
-- Maven으로 의존성 관리
+- **Gradle (Groovy DSL, `build.gradle`)** 로 의존성 관리. Maven은 사용하지 않는다
 - 의존성 버전은 **최신 안정 LTS**를 우선 (필요 시 사용자에게 확인)
 - **Lombok 사용 가능** (한국 Spring 커뮤니티 표준). 단, 강제는 아니므로 사용자 선호에 맞춤
 - 시맨틱 버저닝: 새 버전 생성 시 PATCH 자릿수를 올린다
 - 생성된 코드는 항상 양성/음성 테스트 케이스를 포함한다
 - 코드 양은 요구사항을 충족하는 최소로
+- 빌드/테스트 명령은 `./gradlew build`, `./gradlew test` 형태로 (Gradle Wrapper 사용)
 
 ### 조건부 산출물 (강제 아님)
 

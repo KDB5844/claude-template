@@ -1,0 +1,4 @@
+// 첫 작업 시 Claude가 사용자에게 묻고 채운다:
+//   {{ARTIFACT}} 보통 부모 디렉토리명과 동일
+
+rootProject.name = '{{ARTIFACT}}'

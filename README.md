@@ -23,7 +23,7 @@ git clone <이-리포지토리-URL> ~/tools/claude-spring-template
 cd ~/projects/my-app && claude
 ```
 
-스크립트가 `.claude/`, `.claude-plugin/`, `CLAUDE.md`, `LICENSE`, `docs/`를 복사하고 `README.md` 끝에 attribution을 추가한다. 기존 `pom.xml`/`.gitignore`/`src/`는 그대로 유지한다.
+스크립트가 `.claude/`, `.claude-plugin/`, `CLAUDE.md`, `LICENSE`, `docs/`를 복사하고 `README.md` 끝에 attribution을 추가한다. 기존 `build.gradle`/`settings.gradle`/`.gitignore`/`src/`는 그대로 유지한다.
 
 ### 방식 B — 이 템플릿만으로 시작 (빠른 프로토타입)
 
@@ -35,7 +35,7 @@ git init
 claude                   # Claude Code 시작
 ```
 
-이 경우 `pom.xml`이 placeholder 상태이므로, 첫 작업을 요청하면 Claude가 **Maven `groupId`와 `artifactId`**, dependencies를 묻고 채운다. 빠르게 시작할 수 있지만 dependencies 선택의 편의성은 start.spring.io보다 낮다.
+이 경우 `build.gradle`/`settings.gradle`이 placeholder 상태이므로, 첫 작업을 요청하면 Claude가 **`group`, `rootProject.name`, Java/Spring Boot 버전, dependencies**를 묻고 채운다. 빠르게 시작할 수 있지만 dependencies 선택의 편의성은 start.spring.io보다 낮다.
 
 ## 디렉토리 구조
 
@@ -73,7 +73,8 @@ claude                   # Claude Code 시작
 ├── CLAUDE.md                       # Claude 작업 지침 (한국어)
 ├── LICENSE                         # Apache 2.0
 ├── README.md
-└── pom.xml                         # groupId/artifactId placeholder
+├── build.gradle                    # group/version/Java toolchain placeholder
+└── settings.gradle                 # rootProject.name placeholder
 ```
 
 ## 한국 환경에 맞춰 조정된 규칙
@@ -82,7 +83,8 @@ claude                   # Claude Code 시작
 
 | 항목 | 원본 | 이 템플릿 |
 |------|------|-----------|
-| Maven `groupId` | `pl.piomin.services` 강제 | `{{GROUP_ID}}` placeholder — 첫 작업 시 사용자에게 물음 |
+| 빌드 도구 | Maven (`pom.xml`) | **Gradle Groovy DSL** (`build.gradle`) |
+| `group` ID | `pl.piomin.services` 강제 | `{{GROUP}}` placeholder — 첫 작업 시 사용자에게 물음 |
 | Lombok | 사용 금지 | **사용 가능** (한국 Spring 표준) |
 | CI 파이프라인 | CircleCI 강제 생성 | 사용자가 CI 도구를 지정할 때만 생성 |
 | Docker Compose | 항상 생성 | 외부 컴포넌트 필요 시에만 생성 |

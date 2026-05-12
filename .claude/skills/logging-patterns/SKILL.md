@@ -148,10 +148,10 @@ logging:
 **Usage:**
 ```bash
 # Default: JSON (for AI, CI/CD, production)
-./mvnw spring-boot:run
+./gradlew bootRun
 
 # Human-readable when needed
-./mvnw spring-boot:run -Dspring.profiles.active=human-logs
+./gradlew bootRun --args='--spring.profiles.active=human-logs'
 ```
 
 ---
@@ -160,13 +160,11 @@ logging:
 
 ### Logstash Logback Encoder
 
-**pom.xml:**
-```xml
-<dependency>
-    <groupId>net.logstash.logback</groupId>
-    <artifactId>logstash-logback-encoder</artifactId>
-    <version>7.4</version>
-</dependency>
+**build.gradle:**
+```groovy
+dependencies {
+    implementation 'net.logstash.logback:logstash-logback-encoder:7.4'
+}
 ```
 
 **logback-spring.xml:**

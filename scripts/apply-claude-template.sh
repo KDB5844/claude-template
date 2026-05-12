@@ -56,8 +56,8 @@ if [[ ! -d "$TARGET" ]]; then
     exit 1
 fi
 
-if [[ ! -f "$TARGET/pom.xml" && ! -f "$TARGET/build.gradle" && ! -f "$TARGET/build.gradle.kts" ]]; then
-    echo "⚠ $TARGET 에 pom.xml/build.gradle 이 없습니다. Spring Boot 프로젝트가 맞나요?" >&2
+if [[ ! -f "$TARGET/build.gradle" && ! -f "$TARGET/build.gradle.kts" ]]; then
+    echo "⚠ $TARGET 에 build.gradle 이 없습니다. Gradle 기반 Spring Boot 프로젝트가 맞나요?" >&2
     if [[ $FORCE -eq 0 ]]; then
         read -r -p "계속 진행할까요? [y/N] " yn
         case "$yn" in [yY]|[yY][eE][sS]) ;; *) echo "취소됨."; exit 0 ;; esac

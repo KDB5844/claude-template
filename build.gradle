@@ -1,0 +1,35 @@
+// 첫 작업 시 Claude가 사용자에게 다음 값을 묻고 채운다:
+//   {{GROUP}}        예) io.dkargo, com.company.module
+//   {{JAVA_VERSION}} 보통 17 또는 21 (LTS)
+// rootProject.name(artifactId)은 settings.gradle에서 설정한다.
+
+plugins {
+    id 'org.springframework.boot' version '3.x.x'
+    id 'io.spring.dependency-management' version '1.x.x'
+    id 'java'
+}
+
+group = '{{GROUP}}'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of({{JAVA_VERSION}})
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // 첫 작업 시 Claude가 사용자 요구사항에 따라 채운다.
+    // 예시:
+    //   implementation 'org.springframework.boot:spring-boot-starter-web'
+    //   implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    //   testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
