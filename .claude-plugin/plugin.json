@@ -1,0 +1,12 @@
+{
+  "name": "spring-boot-plugin-ko",
+  "description": "Spring Boot Claude Code template localized for Korean development context. Forked from piomin/claude-ai-spring-boot with Lombok allowed, CI/CD optional, Korean-language responses, and placeholder group ID.",
+  "version": "1.0.0",
+  "author": {
+    "name": "sbcho"
+  },
+  "repository": "",
+  "homepage": "",
+  "keywords": ["spring-boot", "java", "maven", "enterprise", "jpa", "testing", "spring", "korean"],
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn:*)",
+      "Bash(ls:*)",
+      "Bash(jar tf:*)",
+      "Bash(java:*)",
+      "Bash(curl -s https://repo1.maven.org/maven2/org/springframework/boot/spring-boot-starter-parent/maven-metadata.xml)",
+      "Bash(grep -E \"\\\\.java$|\\\\.yml$|\\\\.properties$|src/\")",
+      "Bash(grep -E \"\\\\.\\(java|yml|properties|xml\\)$\")",
+      "Bash(docker-compose up:*)",
+      "Bash(docker ps:*)",
+      "Bash(docker exec:*)",
+      "Bash(docker-compose down:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git ls-tree:*)",
+      "Bash(git remote:*)",
+      "Bash(git branch:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git init:*)",
+      "Bash(rm -rf .git)",
+      "Bash(git -c 'user.name=SuBin Cho' -c user.email=sbjo7713@gmail.com commit -m ' *)"
+    ]
+  }
+}

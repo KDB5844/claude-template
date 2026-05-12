@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  첫 작업 시 Claude가 사용자에게 다음 값을 묻고 채운다:
+    {{GROUP_ID}}    예) io.dkargo.services, com.company.module
+    {{ARTIFACT_ID}} 보통 부모 디렉토리명과 동일
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>{{GROUP_ID}}</groupId>
+    <artifactId>{{ARTIFACT_ID}}</artifactId>
+    <version>1.0.0</version>
+
+</project>
