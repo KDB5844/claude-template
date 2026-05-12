@@ -186,7 +186,7 @@ Load detailed patterns based on context:
 
 **Project Structure:**
 ```
-src/main/java/pl/piomin/services/
+src/main/java/{{GROUP_ID_PATH}}/
 ├── controller/     # REST endpoints
 ├── service/        # Business logic
 ├── repository/     # Data access
